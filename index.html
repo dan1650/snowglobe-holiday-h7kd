@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101638">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffc85c' d='M16 0l5 10 11 2-8 8 2 12-10-6-10 6 2-12-8-8 11-2Z'/%3E%3C/svg%3E">
+  <title>Merry Christmas! · Waffles &amp; Daryl</title>
+  <script type="module" crossorigin src="./assets/index-BY3j6sLN.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-vp31zT6z.css">
+</head>
+<body>
+  <main>
+    <h1>Merry Christmas!</h1>
+    <canvas role="img" aria-label="An ASCII Christmas tree with twinkling lights, two presents and Waffles the black cat and Daryl the lizard in the snow. Draw in the snow with your finger or mouse."></canvas>
+    <button type="button" aria-label="Music box" aria-pressed="false" title="Play music">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M2 9h4V7h2V5h2V3h2v18h-2v-2H8v-2H6v-2H2z"/>
+        <path class="off" d="M15 9h2v2h2V9h2v2h-2v2h2v2h-2v-2h-2v2h-2v-2h2v-2h-2z"/>
+        <path class="on" d="M15 9h2v6h-2zM18 6h2v2h-2zM20 8h2v8h-2zM18 16h2v2h-2z"/>
+      </svg>
+    </button>
+    <button id="weather" aria-label="Change weather">❄</button>
+    <button id="undo" aria-label="Undo snow stroke" title="Undo stroke" hidden>↶</button>
+    <button id="erase" aria-label="Clear drawing" title="Fresh snow" hidden>×</button>
+    <output id="notice" hidden></output>
+    <button id="lights" class="target" aria-label="Change the Christmas lights"></button>
+    <button id="moon" class="target" aria-label="Wake the moon and light up the sky" aria-pressed="false"></button>
+    <button id="gift" class="target" aria-label="Open the red present" aria-expanded="false"></button>
+    <button id="close" aria-label="Close the spinning bouquet of flowers" hidden>×</button>
+    <button class="target" id="house" aria-label="Visit the cabin"></button>
+    <button id="visit" aria-label="Enter the cabin" title="Visit the cabin"><svg viewBox="0 0 20 20" width="24" height="24" fill="currentColor"><path d="M2 9h2V7h2V5h2V3h4v2h2v2h2v2h2v2h-2v6h-5v-5H9v5H4v-6H2zM14 3h2v4h-2z"/></svg></button>
+    <time id="count"></time>
+    <button class="target" id="tv" aria-label="Open the teal present, a gingerbread arcade game"></button>
+    <button class="target" id="star" aria-label="Read your Christmas card"></button>
+    <button class="target" id="waffles" aria-label="Pet Waffles"></button>
+    <button class="target" id="daryl" aria-label="Pet Daryl"></button>
+  </main>
+  <button id="opening" aria-label="A little something for Katie… Skip opening"><span>✦　 ♥　 ✦</span><strong>A little something<br>for Katie…</strong><span>✦</span></button>
+  <div id="lodge" hidden>
+    <canvas id="room" aria-label="A fireplace with four urns on the mantel for Mom, Dad, Brother 1 and Brother 2. Waffles and Daryl warm up by the fire."></canvas>
+    <div id="plaques"><span id="plaque0">Mom</span><span id="plaque1">Dad</span><span id="plaque2">Brother 1</span><span id="plaque3">Brother 2</span></div>
+    <button id="outside">← Outside</button>
+    <button id="stoke" class="target" aria-label="Stoke the fire"></button>
+    <button id="shelf" class="target" aria-label="Browse the vinyl records"></button>
+    <button id="globe" class="target" aria-label="Open the snow globe and play Chimney Hop" title="Play Chimney Hop"></button>
+    <div id="cabinActions"><button id="browse">♫ Records</button><button id="playIce">❄ Chimney Hop</button></div>
+  </div>
+  <dialog id="surprise" aria-labelledby="panelTitle">
+    <button id="dismiss" aria-label="Close present" autofocus>×</button>
+    <div id="kicker"></div>
+    <h2 id="panelTitle"></h2>
+    <section id="hopGame" hidden>
+      <canvas width="260" height="368" tabindex="0" id="climb" aria-label="Chimney Hop. Tap or press Space to jump, then again in the air to reverse."></canvas>
+      <div id="hopMenu">
+        <strong>Light Katie’s tree on wall 36</strong>
+        <div class="hopPair">
+          <button id="hopCat"><canvas width="46" height="30" aria-hidden="true"></canvas>Waffles<span>Extra life</span><small></small></button>
+          <button id="hopLiz"><canvas width="46" height="30" aria-hidden="true"></canvas>Daryl<span>Long reach · Ice grip</span><small></small></button>
+        </div>
+        <button id="puzzle">❄ Waffles on Ice</button>
+      </div>
+      <div id="hopHud" hidden>
+        <div><small id="hopPet"></small><strong id="hopScore"></strong><span id="hopGoal"></span></div>
+        <div><small>ROCKET</small><span id="hopMeter"></span></div>
+        <div id="hopPath"><i></i></div>
+        <button id="hopPause" aria-label="Pause game">Ⅱ</button>
+      </div>
+      <div id="hopHint" hidden></div>
+      <div id="hopRoof" hidden>
+        <strong id="roofTitle"></strong>
+        <button id="lightTree">★ Light the star</button>
+        <div id="litChoices" hidden>
+          <small id="roofPrize"></small>
+          <button id="endlessHop">Climb forever ▸</button>
+          <button id="roofMenu">Switch pet</button>
+        </div>
+      </div>
+      <div id="hopShade" hidden>
+        <div>
+          <strong id="hopTitle"></strong>
+          <p id="hopSummary"></p>
+          <p id="hopTip"></p>
+          <button id="hopRetry"></button>
+          <button id="hopSelect">Switch pet</button>
+        </div>
+      </div>
+    </section>
+    <section id="iceGame" hidden>
+      <div id="iceHud"><select id="pond" aria-label="Choose a pond"></select><span id="iceStars" aria-label="Collected stars">☆☆☆</span></div>
+      <div id="iceFrame">
+        <canvas width="240" height="240" id="rink" tabindex="0" aria-label="Slide Waffles across the ice with arrow keys, WASD, a tap or a swipe. Collect the stars and reach Daryl."></canvas>
+        <div id="iceWin" hidden><canvas id="together" width="112" height="36" aria-label="Waffles and Daryl happily reunited"></canvas><h3 id="iceTitle"></h3><span id="iceStats"></span><button id="nextPond">Next pond →</button><button id="retryPond">Replay pond</button></div>
+      </div>
+      <div id="iceScore"><span id="iceSteps"></span><span id="iceBest"></span></div>
+      <p id="iceTip" role="status"></p>
+      <div id="iceButtons"><button id="rewind">↶ Undo</button><button id="fresh">Restart</button><button id="guide">✦ Hint</button></div>
+    </section>
+    <section id="records" hidden>
+      <div id="turntable"><canvas id="cover" width="64" height="64"></canvas><div class="disc"></div></div>
+      <h3 id="albumTitle"></h3>
+      <div id="albumBy"></div>
+      <div class="controls"><button id="prev" aria-label="Previous record">◀</button><button id="spin">Spin vinyl</button><button id="next" aria-label="Next record">▶</button></div>
+      <select id="crates" aria-label="Pick a record"></select>
+      <p id="sample"></p>
+      <button id="preview">Preview album</button>
+      <div id="player"></div>
+      <a id="apple" target="_blank" rel="noopener noreferrer">Album on Apple Music ↗</a>
+      <a id="spotify" target="_blank" rel="noopener noreferrer">Find on Spotify ↗</a>
+    </section>
+    <section id="episode" hidden>
+      <div id="loading" role="status">Unwrapping the arcade…</div>
+      <div id="game-ui" hidden>
+      <div id="status" hidden>
+        <span id="health" aria-label="5 lives"></span>
+        <span id="wave"></span>
+        <span id="points"></span>
+      </div>
+      <div id="level" hidden><span id="rank"></span><progress id="xp" max="5" value="0"></progress><span id="buff"></span></div>
+      <div id="progression" hidden><span id="zone"></span><span id="arsenal"></span><span id="chain"></span></div>
+      <div id="arcade">
+        <canvas id="screen" width="320" height="264" aria-label="A snowy survival arena. Avoid the gingerbread walkers and collect blue crystals."></canvas>
+        <div id="stick" hidden><i></i></div>
+        <div id="perks" hidden><b id="levelUp"></b><div id="options"></div></div>
+        <div id="outcome" hidden>
+          <h3 id="result"></h3><p id="summary"></p>
+          <button id="prize" hidden>Open Katie’s reward ♥</button>
+          <button id="overtime" hidden>Keep going ∞</button><button id="again">Try again</button><button id="swap">Change pet</button>
+        </div>
+      </div>
+      <div id="reward" hidden><h3>For Katie ♥</h3><p>Five waves, one cookie king, and a whole lot of crumbs. You did it!</p><div id="giftcard"><a href="https://bitrefill.com/order/6b2da0e6d504cac7f30adeee#dElE7f9Bx2aXah4BgwMe" target="_blank" rel="noopener noreferrer" aria-label="Open your gift card on Bitrefill (opens in a new tab)">Open your gift card ↗</a></div><button id="toWin" hidden>Continue run ∞</button><button id="returnGame">Back to the arcade</button></div>
+      <div id="picker">
+        <div id="difficulty" role="group" aria-label="Difficulty"><button aria-pressed="true" id="normal">Classic</button><button aria-pressed="false" id="hard">❄ Blizzard</button></div>
+        <div class="controls">
+          <button id="catStart">Waffles<small>Hearts · Cat frenzy</small></button>
+          <button id="lizStart">Daryl<small>Twin shots · Freeze</small></button>
+        </div>
+      </div>
+      <div id="closet"><label>Outfit <select id="outfits"></select></label><button id="vault" hidden>♥ Reward</button></div>
+      <div id="gamepad" hidden>
+        <button id="pause">Pause</button>
+        <button id="dash" title="Dash through an attack for a counter (Shift)" aria-label="Dash">Dash</button><button id="power">Star burst</button>
+        <button id="sfx" aria-pressed="false">SFX off</button>
+      </div>
+      <p id="directions">Move with WASD, arrows or drag. Aim is automatic.</p>
+      <span id="announce" role="status"></span>
+      </div>
+    </section>
+    <section id="card" hidden>
+      <canvas id="stamp" width="144" height="58" aria-label="Daryl and Waffles together"></canvas>
+      <p>I’m soo grateful to have u in my life</p>
+      <span class="seal" aria-label="three hearts">♥ ♥ ♥</span>
+    </section>
+  </dialog>
+</body>
+</html>
